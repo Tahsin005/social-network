@@ -1,5 +1,5 @@
 create table users (
-    int bigint generated always as identity primary key,
+    id bigint generated always as identity primary key,
     handle text not null unique,
     token_hash bytea not null unique,
     created_at timestamptz not null default now()
