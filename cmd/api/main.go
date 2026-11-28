@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/Tahsin005/social-network/internal/platform/postgres"
+	"github.com/Tahsin005/social-network/internal/users"
 )
 
 func main() {
@@ -45,6 +46,8 @@ func run() error {
 	}
 
 	mux := http.NewServeMux()
+	u := users.New(pool)
+	mux.HandleFunc("POST /users", u.Create)
 
 	srv := &http.Server{
 		Addr: addr,
