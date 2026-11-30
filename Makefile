@@ -2,7 +2,7 @@
 DATABASE_URL ?= postgres://socialnetwork:socialnetwork@localhost:5432/socialnetwork?sslmode=disable&connect_timeout=5
 export DATABASE_URL
 
-.PHONY: up down run test
+.PHONY: up down run vd test
 
 # start Postgres and wait until it is healthy
 up:
@@ -16,6 +16,10 @@ down:
 run:
 	go build -o bin/api ./cmd/api
 	./bin/api
+
+# removes the container, related network and volume
+vd:
+	docker compose down -v
 
 test:
 	go test -race ./...

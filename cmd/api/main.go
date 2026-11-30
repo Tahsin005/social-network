@@ -49,6 +49,7 @@ func run() error {
 	mux := http.NewServeMux()
 	u := users.New(pool)
 	mux.HandleFunc("POST /users", u.Create)
+	mux.HandleFunc("POST /users/{handle}/follow", u.Auth(u.Follow))
 	p := posts.New(pool)
 	mux.HandleFunc("POST /posts", u.Auth(p.Create))
 	mux.HandleFunc("GET /users/{handle}/posts", p.List)
