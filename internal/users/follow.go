@@ -24,7 +24,7 @@ func (h *Handler) target(w http.ResponseWriter, r *http.Request) (int64, bool) {
 	return id, true
 }
 
-// Follow makes the caller follow the user in the path. Doing it twice is fine.
+// Follow makes the caller follow the user in the path. Doing it twice is fine
 func (h *Handler) Follow(w http.ResponseWriter, r *http.Request) {
 	followee, ok := h.target(w, r)
 	if !ok {
@@ -41,5 +41,24 @@ func (h *Handler) Follow(w http.ResponseWriter, r *http.Request) {
 		httpx.ServerError(w, r, err)
 		return
 	}
+
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// Unfollow undoes a follow. Unfollowing someone you don't follow is fine too
+func (h *Handler) Unfollow(w http.ResponseWriter, r *http.Request) {
+	followee, ok := h.target(w, r)
+	if !ok {
+		return
+	}
+
+	_, err := h.db.Exec(r.Context(),
+		`delete from follows where follower_id = $1 and followee_id = $2`,
+		ID(r.Context()), followee)
+	if err != nil {
+		httpx.ServerError(w, r, err)
+		return
+	}
+
 	w.WriteHeader(http.StatusNoContent)
 }
