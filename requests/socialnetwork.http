@@ -109,7 +109,17 @@ Content-Type: application/json
 GET {{base}}/feed?limit=2
 Authorization: Bearer {{carol.response.body.token}}
 
-### Carol's home feed, page two
+### Page two
 # @name page2
-GET {{base}}/feed?limit=2&offset=2
+GET {{base}}/feed?limit=2&cursor={{page1.response.body.next_cursor}}
+Authorization: Bearer {{carol.response.body.token}}
+
+### Page three
+# @name page3
+GET {{base}}/feed?limit=2&cursor={{page2.response.body.next_cursor}}
+Authorization: Bearer {{carol.response.body.token}}
+
+### A cursor that isn't a post id
+# @name badCursor
+GET {{base}}/feed?cursor=latest
 Authorization: Bearer {{carol.response.body.token}}
