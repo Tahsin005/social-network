@@ -79,3 +79,37 @@ Authorization: Bearer {{carol.response.body.token}}
 # @name herself
 POST {{base}}/users/carol/follow
 Authorization: Bearer {{carol.response.body.token}}
+
+### Bob posts
+# @name third
+POST {{base}}/posts
+Authorization: Bearer {{bob.response.body.token}}
+Content-Type: application/json
+
+{ "body": "bob here, good morning" }
+
+### Alice posts once more
+# @name fourth
+POST {{base}}/posts
+Authorization: Bearer {{alice.response.body.token}}
+Content-Type: application/json
+
+{ "body": "somebody is listening now" }
+
+### Bob posts while carol is reading
+# @name late
+POST {{base}}/posts
+Authorization: Bearer {{bob.response.body.token}}
+Content-Type: application/json
+
+{ "body": "while you were reading" }
+
+### Carol's home feed, page one
+# @name page1
+GET {{base}}/feed?limit=2
+Authorization: Bearer {{carol.response.body.token}}
+
+### Carol's home feed, page two
+# @name page2
+GET {{base}}/feed?limit=2&offset=2
+Authorization: Bearer {{carol.response.body.token}}
