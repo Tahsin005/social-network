@@ -2,7 +2,7 @@
 DATABASE_URL ?= postgres://socialnetwork:socialnetwork@localhost:5432/socialnetwork?sslmode=disable&connect_timeout=5
 export DATABASE_URL
 
-.PHONY: up down run vd test
+.PHONY: up down run vd test seed
 
 # start Postgres and wait until it is healthy
 up:
@@ -23,3 +23,7 @@ vd:
 
 test:
 	go test -race ./...
+
+# fill the database with a graph of 100,000 users (it empties it first)
+seed:
+	go run ./cmd/seed --users 100000 --seed 1
